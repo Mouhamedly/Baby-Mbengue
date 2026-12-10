@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galerie client — Baby Mbengue</title>
+<meta name="claude:search" content="Galerie privée de livraison pour photographe : le client regarde le film de l'événement, parcourt les photos par chapitre et marque ses favorites. Style éditorial blanc et or, inspiré des films de baptême et de mariage. Aussi appelée galerie client, espace de livraison photo, client proofing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tendre, élégant, cérémonial — peu de mots, beaucoup d'air
+   IDEA: un album de cérémonie relié, ouvert par le film du jour, chapitre après chapitre
+   PICTURE: le film en boucle plein cadre, puis les images verticales en planche contact
+   COLOUR and TYPE: blanc dentelle, encre chaude, or des bijoux, rose poudré des tenues ; Cormorant + Jost
+   LAYOUT: couverture plein écran, film, chapitres filtrables, visionneuse, pied d'album */
+:root{color-scheme:light dark;--bg:light-dark(#fffdfa,#121012);--bg2:light-dark(#f6efe6,#1c181a);--ink:light-dark(#2a201c,#f3ece4);--mute:light-dark(#7a6b62,#b4a79c);--gold:light-dark(#a87a2e,#d9b06a);--blush:light-dark(#e7b7b3,#8a5c5a);--line:light-dark(#e8ddd0,#2e282a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;background:none;text-decoration:none;font-size:15px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#0b0909;color:#f5ede2;display:grid;place-items:center;text-align:center}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.08);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(11,9,9,.15) 0%,rgba(11,9,9,.75) 70%,#0b0909 100%)}
+.hero::after{content:"";position:absolute;inset:clamp(14px,3vw,32px);border:1px solid rgba(217,176,106,.55);pointer-events:none}
+.hin{position:relative;z-index:1;padding:0 24px;max-width:900px;animation:up 1.6s .3s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.mono{width:74px;height:74px;margin:0 auto 26px;border:1px solid #d9b06a;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;color:#d9b06a}
+.hero .k{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.4vw,26px);color:#d9b06a}
+.hero h1{font-size:clamp(58px,11vw,148px);font-weight:500;margin:6px 0 22px;color:#fff}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;color:#d9b06a;margin-bottom:22px}
+.orn i{display:block;width:clamp(40px,10vw,120px);height:1px;background:linear-gradient(90deg,transparent,#d9b06a)}.orn i:last-child{transform:scaleX(-1)}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;color:#e6d9c8;font-size:15px;margin-bottom:34px}
+.meta span{white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .btn{border-color:rgba(245,237,226,.6);color:#f5ede2}.hero .btn.gold{background:#d9b06a;border-color:#d9b06a;color:#1a1410}
+.cue{position:absolute;z-index:1;bottom:clamp(30px,5vw,54px);left:50%;transform:translateX(-50%);font-size:12px;color:#cdbfae;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none}
+.cue::after{content:"";width:1px;height:34px;background:linear-gradient(#d9b06a,transparent);animation:dr 2s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:600px){.cue{display:none}}
+</style>
+<header class="hero">
+  <video src="hero.mp4" poster="img/g06.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hin">
+    <div class="mono" id="hMono">M</div>
+    <div class="k" id="hType">Baptême</div>
+    <h1 id="hName">Baby Mbengue</h1>
+    <div class="orn"><i></i>✦<i></i></div>
+    <div class="meta"><span id="hDate">Samedi 6 décembre 2026</span><span>·</span><span id="hPlace">Dakar, Sénégal</span><span>·</span><span id="hCount">11 photos · 1 film</span></div>
+    <div class="acts"><a class="btn gold" href="#film">▶ Regarder le film</a><a class="btn" href="#galerie">Voir les photos</a></div>
+  </div>
+  <a class="cue" href="#film">Découvrir</a>
+</header>
+
+<style>
+.merci{text-align:center;max-width:720px;margin:0 auto}
+.merci .orn2{color:var(--gold);font-size:18px;margin-bottom:18px}
+.merci h2{font-size:clamp(34px,5vw,48px);margin-bottom:20px}
+.merci p{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.5;margin:0 0 16px}
+.merci .sg{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold);margin-top:22px}
+</style>
+<section class="band" id="merci"><div class="merci">
+  <div class="orn2">✦</div>
+  <h2>Merci d'avoir été à nos côtés</h2>
+  <p>Chers parents, amis et invités, votre présence au baptême de notre enfant a rendu cette journée inoubliable. Vos prières, vos sourires et votre affection ont entouré notre petit trésor d'un amour immense.</p>
+  <p>Ces images sont un peu les vôtres : retrouvez-y les moments que nous avons partagés ensemble. Que Dieu vous le rende au centuple.</p>
+  <div class="sg">Avec tout notre amour — la maman et la famille Mbengue</div>
+</div></section>
+
+<style>
+.apercu{padding:clamp(20px,3vw,40px) 16px clamp(48px,6vw,88px);text-align:center;overflow-x:clip}
+.apercu h2{font-size:clamp(30px,4vw,42px)}.apercu .sub{color:var(--mute);margin:8px 0 30px}
+.book{position:relative;margin:0 auto;width:min(380px,78vw);aspect-ratio:3/4.4;perspective:2000px}
+.book::before{content:"";position:absolute;inset:6px -8px -8px 6px;border-radius:4px 12px 12px 4px;background:repeating-linear-gradient(90deg,#efe6d8 0 1px,#fbf6ee 1px 3px);box-shadow:0 30px 50px -24px rgba(40,20,10,.55)}
+.pg{position:absolute;inset:0;border-radius:3px 10px 10px 3px;overflow:hidden;background:#fbf6ee;padding:12px}
+.pg img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 7%,transparent 93%,rgba(0,0,0,.06))}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;z-index:2}
+.leaf.anim{transition:transform 1.25s cubic-bezier(.45,.05,.25,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg);background:#f6efe4;border-radius:10px 3px 3px 10px;display:grid;place-items:center;color:#b08a4a;font-family:"Cormorant Garamond",serif;font-size:30px}
+.face.back::before{content:"";position:absolute;inset:16px;border:1px solid rgba(176,138,74,.45)}
+.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.35));opacity:0;transition:opacity 1.25s}
+.leaf.turning .shade{opacity:1}
+.tap{position:absolute;z-index:5;top:0;bottom:0;width:30%;border:0;background:none;cursor:pointer}
+.tap.l{left:0}.tap.r{right:0}
+.mid{position:absolute;z-index:5;top:0;bottom:0;left:30%;right:30%;border:0;background:none;cursor:zoom-in}
+.pinfo{margin-top:26px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold)}
+.sctl{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.sctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
+</style>
+<section class="apercu" aria-label="Aperçu de l'album">
+  <h2>Aperçu de l'album</h2><p class="sub">Feuilletez l'album page après page — touchez au centre pour agrandir.</p>
+  <div class="book" id="book">
+    <div class="pg" id="under"><img alt=""></div>
+    <div class="leaf" id="leaf">
+      <div class="face pg front"><img alt=""><div class="shade"></div></div>
+      <div class="face back">✦</div>
+    </div>
+    <button class="tap l" id="sPrev" aria-label="Page précédente"></button>
+    <button class="mid" id="sOpen" aria-label="Agrandir"></button>
+    <button class="tap r" id="sNext" aria-label="Page suivante"></button>
+  </div>
+  <div class="pinfo" id="pinfo" aria-live="polite"></div>
+  <div class="sctl"><button id="sP2" aria-label="Précédente">‹</button><button id="sPlay" aria-label="Pause">❚❚</button><button id="sN2" aria-label="Suivante">›</button></div>
+</section>
+
+<style>
+.film{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.film h2{font-size:clamp(36px,5vw,52px);margin-bottom:14px}.film p{color:var(--mute);max-width:42ch}
+.film video{width:min(100%,380px);aspect-ratio:9/16;border-radius:14px;background:#000;display:block;justify-self:center}
+.dl{margin-top:26px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.dl b{font-weight:500}.dl span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.film{grid-template-columns:1fr}}
+</style>
+<section class="band" id="film"><div class="wrap film">
+  <div>
+    <h2>Le film de votre journée</h2>
+    <p id="fNote">Une minute pour revivre la mise en beauté, l'arrivée, la cérémonie et la soirée. Montez le son.</p>
+    <div class="dl"><div><b>Tout télécharger en HD</b><br><span id="dSize">Photos + film · lien valable jusqu'au 10 mars 2027</span></div><a class="btn gold" id="dLink" href="https://drive.google.com/" target="_blank" rel="noopener">Télécharger</a></div>
+  </div>
+  <video src="film.mp4" poster="img/g01.jpg" controls playsinline preload="metadata"></video>
+</div></section>
+
+<style>
+.gal{background:var(--bg2)}
+.ghead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.ghead h2{font-size:clamp(36px,5vw,52px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip em{font-style:normal;opacity:.6;margin-left:6px}
+.grid{columns:3 260px;column-gap:12px}
+@media(max-width:600px){.grid{columns:2}}
+.ph{position:relative;break-inside:avoid;margin-bottom:12px;border-radius:10px;overflow:hidden;background:var(--line)}
+.ph img{width:100%;height:auto;display:block;transition:transform .5s}
+.ph:hover img{transform:scale(1.04)}
+.heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#b0413e;font-size:18px;display:grid;place-items:center}
+.heart[aria-pressed=false]{color:#8a7a70}
+.empty{padding:40px;text-align:center;color:var(--mute);column-span:all}
+.sel{display:none;margin-top:18px;gap:10px;flex-wrap:wrap;align-items:center}.sel.on{display:flex}
+</style>
+<section class="band gal" id="galerie"><div class="wrap">
+  <div class="ghead"><h2>Vos photos</h2><span style="color:var(--mute)">Touchez ♡ pour choisir vos favorites (album, tirages).</span></div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Chapitres"></div>
+  <div class="grid" id="grid"></div>
+  <div class="sel" id="sel"><button class="btn gold" id="cpy">Copier ma sélection</button><a class="btn" id="wa" target="_blank" rel="noopener" href="#">Envoyer sur WhatsApp</a><span id="cpyMsg" style="color:var(--mute);font-size:14px" aria-live="polite"></span></div>
+</div></section>
+
+<style>
+footer{text-align:center}
+footer h3{font-size:34px;margin-bottom:8px}footer p{color:var(--mute);margin:0 0 20px}
+footer .acts{justify-content:center}
+.sig{margin-top:30px;font-size:13px;color:var(--mute)}
+</style>
+<footer class="band"><div class="wrap">
+  <h3>Merci pour votre confiance</h3>
+  <p>Un souci de téléchargement ou envie d'un album imprimé ? Écrivez-moi.</p>
+  <div class="acts"><a class="btn gold" id="fWa" href="https://wa.me/221771116966" target="_blank" rel="noopener">WhatsApp · +221 77 111 69 66</a></div>
+</div></footer>
+
+<style>
+.welma{background:#0f0c0d;color:#e9dfd3;padding:clamp(36px,5vw,56px) max(5vw,16px) 26px}
+.wg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
+.wbrand{display:flex;gap:16px;align-items:center}
+.wbrand img{width:84px;height:auto;flex:none;background:#fff;border-radius:12px;padding:8px}
+.welma h4{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:28px;margin:0 0 6px;color:#fff}
+.welma h5{font-size:13px;font-weight:500;color:#d9b06a;margin:0 0 10px}
+.welma p,.welma li{color:#b9ab9d;font-size:15px;margin:0}
+.welma ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.welma a{color:#e9dfd3;text-decoration:none;border-bottom:1px solid #4a3f38}
+.wcopy{max-width:1240px;margin:30px auto 0;padding-top:18px;border-top:1px solid #2a2325;font-size:13px;color:#8d8075;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media(max-width:700px){.wg{grid-template-columns:1fr}}
+</style>
+<section class="welma" aria-label="Welma Digital Solution">
+  <div class="wg">
+    <div class="wbrand"><img src="img/welma.png" alt="Logo Welma Digital"><div><h4>Welma Digital Solution</h4><p>Agence digitale à Dakar : photo, vidéo, réseaux sociaux et stratégie digitale. Nous racontons vos plus beaux moments en images.</p></div></div>
+    <div><h5>Nos services</h5><ul><li>Photo & film de mariage, baptême</li><li>Gestion des réseaux sociaux</li><li>Production visuelle & vidéo</li><li>Stratégie digitale & reporting</li></ul></div>
+    <div><h5>Contact</h5><ul><li>Dakar, Sénégal</li><li><a id="wTel" href="https://wa.me/221771116966" target="_blank" rel="noopener">+221 77 111 69 66</a></li><li>contact@welmadigital.com</li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  </div>
+  <div class="wcopy"><span>© 2026 Welma Digital Solution · Tous droits réservés</span><span>Photos & film : Mouhamed LY</span></div>
+</section>
+
+<style>
+#lb{position:fixed;inset:0;z-index:40;background:rgba(10,8,9,.96);display:none;color:#fff}
+#lb.on{display:block}
+.track{position:absolute;inset:56px 0 64px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 12px}
+.slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lbtop,.lbbot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;height:56px}
+.lbbot{bottom:0;height:64px;justify-content:center;gap:10px}
+.lbtop button,.lbbot button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid #5a4d46;background:none;color:#fff;padding:0 16px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px}
+.nav.p{left:12px}.nav.n{right:12px}
+@media(max-width:600px){.nav{display:none}}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse">
+  <div class="lbtop"><span id="lbC">1 / 28</span><button id="lbX" aria-label="Fermer">✕</button></div>
+  <div class="track" id="track"></div>
+  <button class="nav p" id="lbP" aria-label="Précédente">‹</button><button class="nav n" id="lbN" aria-label="Suivante">›</button>
+  <div class="lbbot"><button id="lbF" aria-pressed="false">♡ Favorite</button></div>
+</div>
+
+<script>
+{
+/* ====== À MODIFIER POUR CHAQUE CLIENT ====== */
+const CONFIG={
+  studio:"Mouhamed LY · Photographie",
+  type:"Baptême",                       // ou "Mariage"
+  name:"Baby Mbengue",
+  date:"Samedi 6 décembre 2026",
+  place:"Dakar, Sénégal",
+  download:"https://drive.google.com/", // lien Drive / WeTransfer des fichiers HD
+  expiry:"10 mars 2027",
+  whatsapp:"221771116966",
+  // photos : mettre les fichiers dans img/ puis les ranger par chapitre
+  chapters:{
+    "Bébé":[8,9,11,10],
+    "Portraits":[1,4,6],
+    "Cérémonie":[2],
+    "Famille & proches":[3,5,7]
+  },
+  file:n=>`img/g${String(n).padStart(2,"0")}.jpg`
+};
+/* =========================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const photos=[];
+for(const [ch,ids] of Object.entries(CONFIG.chapters))for(const i of ids)photos.push({id:i,ch,src:CONFIG.file(i)});
+const KEY="fav-"+CONFIG.name;
+let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+const saveF=()=>{try{localStorage.setItem(KEY,JSON.stringify([...favs]))}catch(e){}};
+
+$("hName").textContent=CONFIG.name;
+$("hType").textContent=CONFIG.type;$("hMono").textContent=CONFIG.name.split(" ").pop()[0];$("hDate").textContent=CONFIG.date;$("hPlace").textContent=CONFIG.place;
+$("hCount").textContent=`${photos.length} photos · 1 film`;$("dLink").href=CONFIG.download;
+$("dSize").textContent=`Photos + film · lien valable jusqu'au ${CONFIG.expiry}`;
+const num="+"+CONFIG.whatsapp.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/,"$1 $2 $3 $4 $5");
+$("fWa").href=$("wTel").href="https://wa.me/"+CONFIG.whatsapp;$("wTel").textContent=num;$("fWa").textContent="WhatsApp · "+num;
+document.title="Galerie client — "+CONFIG.name;
+
+/* galerie */
+let filter="Tous",list=photos;
+const chipsData=()=>[["Tous",photos.length],...Object.entries(CONFIG.chapters).map(([k,v])=>[k,v.length]),["♡ Ma sélection",favs.size]];
+function chips(){$("chips").innerHTML=chipsData().map(([k,n])=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${k===filter}">${esc(k)}<em>${n}</em></button>`).join("")}
+function grid(){
+  list=filter==="Tous"?photos:filter==="♡ Ma sélection"?photos.filter(p=>favs.has(p.id)):photos.filter(p=>p.ch===filter);
+  $("grid").innerHTML=list.length?list.map((p,i)=>`<div class="ph"><button style="all:unset;display:block;width:100%;cursor:zoom-in" data-i="${i}" aria-label="Agrandir photo ${p.id}"><img src="${p.src}" alt="${esc(p.ch)} — photo ${p.id}" loading="lazy"></button><button class="heart" data-f="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favorite">${favs.has(p.id)?"♥":"♡"}</button></div>`).join("")
+  :`<div class="empty">Aucune favorite pour l'instant. Touchez ♡ sur une photo.</div>`;
+  $("sel").classList.toggle("on",favs.size>0);
+  $("wa").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(selText())}`;
+}
+const selText=()=>`${CONFIG.name} — ma sélection (${favs.size}) : `+[...favs].sort((a,b)=>a-b).map(n=>"Photo "+pad(n)).join(", ");
+function toggle(id){favs.has(id)?favs.delete(id):favs.add(id);saveF();chips();grid();syncLbF()}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.k;chips();grid()});
+$("grid").addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(f){toggle(+f.dataset.f);return}
+  const o=e.target.closest("[data-i]");if(o)openLb(+o.dataset.i)});
+$("cpy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(selText());$("cpyMsg").textContent="Copiée !"}catch(e){$("cpyMsg").textContent=selText()}});
+
+/* visionneuse */
+let cur=0;const tr=$("track");
+function openLb(i){tr.innerHTML=list.map(p=>`<div class="slide"><img src="${p.src}" alt="${esc(p.ch)}"></div>`).join("");
+  $("lb").classList.add("on");document.body.style.overflow="hidden";cur=i;requestAnimationFrame(()=>{tr.scrollLeft=i*tr.clientWidth;upd()})}
+function closeLb(){$("lb").classList.remove("on");document.body.style.overflow=""}
+function go(d){cur=Math.max(0,Math.min(list.length-1,cur+d));tr.scrollTo({left:cur*tr.clientWidth,behavior:"smooth"})}
+function upd(){$("lbC").textContent=`${cur+1} / ${list.length} · ${list[cur]?.ch||""}`;syncLbF()}
+function syncLbF(){const p=list[cur];if(!p)return;const on=favs.has(p.id);$("lbF").setAttribute("aria-pressed",on);$("lbF").textContent=on?"♥ Favorite":"♡ Favorite"}
+tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){cur=i;upd()}});
+$("lbX").onclick=closeLb;$("lbP").onclick=()=>go(-1);$("lbN").onclick=()=>go(1);
+$("lbF").onclick=()=>{const p=list[cur];if(p){toggle(p.id)}};
+document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))return;
+  if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+/* aperçu album : page turn */
+{const N=photos.length,T=1300,D=4200,leaf=$("leaf"),fImg=leaf.querySelector(".front img"),uImg=$("under").querySelector("img");
+ let k=0,busy=false,play=true,t=null;
+ const src=i=>photos[(i%N+N)%N].src,set=(im,i)=>{im.src=src(i)};
+ const info=()=>{$("pinfo").textContent=`Page ${k+1} / ${N} · ${photos[k].ch}`};
+ const rot=(d,anim)=>{leaf.classList.toggle("anim",anim);leaf.style.transform=`rotateY(${d}deg)`};
+ const sched=()=>{clearTimeout(t);if(play)t=setTimeout(next,D)};
+ function next(){if(busy)return;busy=true;clearTimeout(t);set(uImg,k+1);leaf.classList.add("turning");rot(0,false);leaf.offsetWidth;rot(-180,true);
+   setTimeout(()=>{k=(k+1)%N;set(fImg,k);rot(0,false);leaf.classList.remove("turning");info();busy=false;new Image().src=src(k+1);sched()},T)}
+ function prev(){if(busy)return;busy=true;clearTimeout(t);set(uImg,k);set(fImg,k-1);leaf.classList.add("turning");rot(-180,false);leaf.offsetWidth;rot(0,true);
+   setTimeout(()=>{k=(k-1+N)%N;leaf.classList.remove("turning");info();busy=false;sched()},T)}
+ function setPlay(v){play=v;$("sPlay").textContent=v?"❚❚":"▶";$("sPlay").setAttribute("aria-label",v?"Pause":"Lecture");sched()}
+ $("sPrev").onclick=$("sP2").onclick=prev;$("sNext").onclick=$("sN2").onclick=next;$("sPlay").onclick=()=>setPlay(!play);
+ $("sOpen").onclick=()=>{setPlay(false);filter="Tous";chips();grid();openLb(k)};
+ set(fImg,0);set(uImg,1);info();sched();}
+chips();grid();
+}
+</script>
+</body>
+</html>
