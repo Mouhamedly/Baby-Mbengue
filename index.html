@@ -51,13 +51,13 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:600px){.cue{display:none}}
 </style>
 <header class="hero">
-  <video src="hero.mp4" poster="img/g06.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <video src="hero.mp4" poster="img/7475.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="hin">
     <div class="mono" id="hMono">M</div>
     <div class="k" id="hType">Baptême</div>
     <h1 id="hName">Baby Mbengue</h1>
     <div class="orn"><i></i>✦<i></i></div>
-    <div class="meta"><span id="hDate">Samedi 6 décembre 2026</span><span>·</span><span id="hPlace">Dakar, Sénégal</span><span>·</span><span id="hCount">11 photos · 1 film</span></div>
+    <div class="meta"><span id="hDate">Samedi 6 décembre 2026</span><span>·</span><span id="hPlace">Dakar, Sénégal</span><span>·</span><span id="hCount">72 photos · 1 film</span></div>
     <div class="acts"><a class="btn gold" href="#film">▶ Regarder le film</a><a class="btn" href="#galerie">Voir les photos</a></div>
   </div>
   <a class="cue" href="#film">Découvrir</a>
@@ -128,9 +128,10 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div>
     <h2>Le film de votre journée</h2>
     <p id="fNote">Une minute pour revivre la mise en beauté, l'arrivée, la cérémonie et la soirée. Montez le son.</p>
-    <div class="dl"><div><b>Tout télécharger en HD</b><br><span id="dSize">Photos + film · lien valable jusqu'au 10 mars 2027</span></div><a class="btn gold" id="dLink" href="https://drive.google.com/" target="_blank" rel="noopener">Télécharger</a></div>
+    <div class="dl"><div><b>Télécharger vos souvenirs</b><br><span id="dSize">Photos + film · lien valable jusqu'au 10 mars 2027</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn gold" id="zAll">⬇ Toutes les photos (.zip)</button><a class="btn" id="dLink" href="https://drive.google.com/" target="_blank" rel="noopener">Originaux HD</a></div></div>
+    <div id="zMsg" style="font-size:14px;color:var(--mute);margin-top:10px;min-height:20px" aria-live="polite"></div>
   </div>
-  <video src="film.mp4" poster="img/g01.jpg" controls playsinline preload="metadata"></video>
+  <video src="film.mp4" poster="img/7528.jpg" controls playsinline preload="metadata"></video>
 </div></section>
 
 <style>
@@ -148,6 +149,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .ph:hover img{transform:scale(1.04)}
 .heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#b0413e;font-size:18px;display:grid;place-items:center}
 .heart[aria-pressed=false]{color:#8a7a70}
+.dl1{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85);color:#2a201c;display:grid;place-items:center;text-decoration:none;font-size:18px}
 .empty{padding:40px;text-align:center;color:var(--mute);column-span:all}
 .sel{display:none;margin-top:18px;gap:10px;flex-wrap:wrap;align-items:center}.sel.on{display:flex}
 </style>
@@ -155,7 +157,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="ghead"><h2>Vos photos</h2><span style="color:var(--mute)">Touchez ♡ pour choisir vos favorites (album, tirages).</span></div>
   <div class="chips" id="chips" role="toolbar" aria-label="Chapitres"></div>
   <div class="grid" id="grid"></div>
-  <div class="sel" id="sel"><button class="btn gold" id="cpy">Copier ma sélection</button><a class="btn" id="wa" target="_blank" rel="noopener" href="#">Envoyer sur WhatsApp</a><span id="cpyMsg" style="color:var(--mute);font-size:14px" aria-live="polite"></span></div>
+  <div class="sel" id="sel"><button class="btn gold" id="zSel">⬇ Télécharger ma sélection</button><button class="btn" id="cpy">Copier ma sélection</button><a class="btn" id="wa" target="_blank" rel="noopener" href="#">Envoyer sur WhatsApp</a><span id="cpyMsg" style="color:var(--mute);font-size:14px" aria-live="polite"></span></div>
 </div></section>
 
 <style>
@@ -201,6 +203,7 @@ footer .acts{justify-content:center}
 .slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
 .lbtop,.lbbot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;height:56px}
 .lbbot{bottom:0;height:64px;justify-content:center;gap:10px}
+.lbbot a{display:inline-flex;align-items:center;min-height:44px;border-radius:999px;border:1px solid #5a4d46;color:#fff;padding:0 16px;text-decoration:none}
 .lbtop button,.lbbot button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid #5a4d46;background:none;color:#fff;padding:0 16px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px}
 .nav.p{left:12px}.nav.n{right:12px}
@@ -210,7 +213,7 @@ footer .acts{justify-content:center}
   <div class="lbtop"><span id="lbC">1 / 28</span><button id="lbX" aria-label="Fermer">✕</button></div>
   <div class="track" id="track"></div>
   <button class="nav p" id="lbP" aria-label="Précédente">‹</button><button class="nav n" id="lbN" aria-label="Suivante">›</button>
-  <div class="lbbot"><button id="lbF" aria-pressed="false">♡ Favorite</button></div>
+  <div class="lbbot"><button id="lbF" aria-pressed="false">♡ Favorite</button><a id="lbD" href="#" download>⬇ Télécharger</a></div>
 </div>
 
 <script>
@@ -227,19 +230,21 @@ const CONFIG={
   whatsapp:"221771116966",
   // photos : mettre les fichiers dans img/ puis les ranger par chapitre
   chapters:{
-    "Bébé":[8,9,11,10],
-    "Portraits":[1,4,6],
-    "Cérémonie":[2],
-    "Famille & proches":[3,5,7]
+    "Bébé":[7556,7557,7562,7563],
+    "La cérémonie":[7475,7479,7481,7498,7514,7528,7539,7545,7548,7554],
+    "Tenue violette":[7569,7573,7575,7576,7577,7578,7580,7581,7582,7583],
+    "Tenue rose":[7593,7599,7603,7605,7607,7609,7612,7616,7618,7620,7624,7627,7628,7629,7630,7631,7632,7633,7634,7635,7636,7637,7638,7640,7642,7644,7645,7647,7649,7650],
+    "Tenue jaune & soirée":[7655,7656,7658,7659,7660,7661,7662,7663,7664,7665,7667,7668,7669,7672,7674,7677,7678,7680]
   },
-  file:n=>`img/g${String(n).padStart(2,"0")}.jpg`
+  file:n=>`img/${n}.jpg`,
+  thumb:n=>`img/t/${n}.jpg`
 };
 /* =========================================== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const photos=[];
-for(const [ch,ids] of Object.entries(CONFIG.chapters))for(const i of ids)photos.push({id:i,ch,src:CONFIG.file(i)});
+for(const [ch,ids] of Object.entries(CONFIG.chapters))for(const i of ids)photos.push({id:i,ch,src:CONFIG.file(i),th:CONFIG.thumb(i)});
 const KEY="fav-"+CONFIG.name;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
 const saveF=()=>{try{localStorage.setItem(KEY,JSON.stringify([...favs]))}catch(e){}};
@@ -258,26 +263,40 @@ const chipsData=()=>[["Tous",photos.length],...Object.entries(CONFIG.chapters).m
 function chips(){$("chips").innerHTML=chipsData().map(([k,n])=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${k===filter}">${esc(k)}<em>${n}</em></button>`).join("")}
 function grid(){
   list=filter==="Tous"?photos:filter==="♡ Ma sélection"?photos.filter(p=>favs.has(p.id)):photos.filter(p=>p.ch===filter);
-  $("grid").innerHTML=list.length?list.map((p,i)=>`<div class="ph"><button style="all:unset;display:block;width:100%;cursor:zoom-in" data-i="${i}" aria-label="Agrandir photo ${p.id}"><img src="${p.src}" alt="${esc(p.ch)} — photo ${p.id}" loading="lazy"></button><button class="heart" data-f="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favorite">${favs.has(p.id)?"♥":"♡"}</button></div>`).join("")
+  $("grid").innerHTML=list.length?list.map((p,i)=>`<div class="ph"><button style="all:unset;display:block;width:100%;cursor:zoom-in" data-i="${i}" aria-label="Agrandir photo ${p.id}"><img src="${p.th}" alt="${esc(p.ch)} — photo ${p.id}" loading="lazy"></button><a class="dl1" href="${p.src}" download="${dlName(p)}" aria-label="Télécharger la photo ${p.id}" title="Télécharger">⬇</a><button class="heart" data-f="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favorite">${favs.has(p.id)?"♥":"♡"}</button></div>`).join("")
   :`<div class="empty">Aucune favorite pour l'instant. Touchez ♡ sur une photo.</div>`;
   $("sel").classList.toggle("on",favs.size>0);
   $("wa").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(selText())}`;
 }
-const selText=()=>`${CONFIG.name} — ma sélection (${favs.size}) : `+[...favs].sort((a,b)=>a-b).map(n=>"Photo "+pad(n)).join(", ");
+const dlName=p=>`${CONFIG.name.replace(/\s+/g,"-")}-${p.id}.jpg`;
+const selText=()=>`${CONFIG.name} — ma sélection (${favs.size}) : `+[...favs].sort((a,b)=>a-b).map(n=>"Photo "+n).join(", ");
 function toggle(id){favs.has(id)?favs.delete(id):favs.add(id);saveF();chips();grid();syncLbF()}
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.k;chips();grid()});
 $("grid").addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(f){toggle(+f.dataset.f);return}
   const o=e.target.closest("[data-i]");if(o)openLb(+o.dataset.i)});
 $("cpy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(selText());$("cpyMsg").textContent="Copiée !"}catch(e){$("cpyMsg").textContent=selText()}});
 
+
+/* téléchargement zip */
+let JSZ=null,zBusy=false;
+function loadZip(){return JSZ?Promise.resolve(JSZ):new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="jszip.min.js";sc.onload=()=>ok(JSZ=window.JSZip);sc.onerror=ko;document.head.appendChild(sc)})}
+async function zipDl(items,fname,msgEl){if(zBusy||!items.length)return;zBusy=true;const say=t=>{msgEl.textContent=t};
+  try{const Z=await loadZip();const z=new Z();let n=0;
+    for(const p of items){const r=await fetch(p.src);if(!r.ok)throw 0;z.file(dlName(p),await r.blob());n++;say(`Préparation… ${n} / ${items.length} photos`)}
+    say("Compression…");const b=await z.generateAsync({type:"blob"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    say(`C'est prêt : ${items.length} photos téléchargées.`)}
+  catch(e){say("Le téléchargement n'a pas pu se faire ici. Utilisez le lien des originaux HD.")}
+  zBusy=false}
+$("zAll").addEventListener("click",()=>zipDl(photos,`${CONFIG.name.replace(/\s+/g,"-")}-photos.zip`,$("zMsg")));
+$("zSel").addEventListener("click",()=>zipDl(photos.filter(p=>favs.has(p.id)),`${CONFIG.name.replace(/\s+/g,"-")}-ma-selection.zip`,$("cpyMsg")));
 /* visionneuse */
 let cur=0;const tr=$("track");
-function openLb(i){tr.innerHTML=list.map(p=>`<div class="slide"><img src="${p.src}" alt="${esc(p.ch)}"></div>`).join("");
+function openLb(i){tr.innerHTML=list.map(p=>`<div class="slide"><img src="${p.src}" alt="${esc(p.ch)}" loading="lazy"></div>`).join("");
   $("lb").classList.add("on");document.body.style.overflow="hidden";cur=i;requestAnimationFrame(()=>{tr.scrollLeft=i*tr.clientWidth;upd()})}
 function closeLb(){$("lb").classList.remove("on");document.body.style.overflow=""}
 function go(d){cur=Math.max(0,Math.min(list.length-1,cur+d));tr.scrollTo({left:cur*tr.clientWidth,behavior:"smooth"})}
 function upd(){$("lbC").textContent=`${cur+1} / ${list.length} · ${list[cur]?.ch||""}`;syncLbF()}
-function syncLbF(){const p=list[cur];if(!p)return;const on=favs.has(p.id);$("lbF").setAttribute("aria-pressed",on);$("lbF").textContent=on?"♥ Favorite":"♡ Favorite"}
+function syncLbF(){const p=list[cur];if(!p)return;$("lbD").href=p.src;$("lbD").download=dlName(p);const on=favs.has(p.id);$("lbF").setAttribute("aria-pressed",on);$("lbF").textContent=on?"♥ Favorite":"♡ Favorite"}
 tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){cur=i;upd()}});
 $("lbX").onclick=closeLb;$("lbP").onclick=()=>go(-1);$("lbN").onclick=()=>go(1);
 $("lbF").onclick=()=>{const p=list[cur];if(p){toggle(p.id)}};
@@ -286,7 +305,7 @@ document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))ret
 /* aperçu album : page turn */
 {const N=photos.length,T=1300,D=4200,leaf=$("leaf"),fImg=leaf.querySelector(".front img"),uImg=$("under").querySelector("img");
  let k=0,busy=false,play=true,t=null;
- const src=i=>photos[(i%N+N)%N].src,set=(im,i)=>{im.src=src(i)};
+ const src=i=>photos[(i%N+N)%N].th,set=(im,i)=>{im.src=src(i)};
  const info=()=>{$("pinfo").textContent=`Page ${k+1} / ${N} · ${photos[k].ch}`};
  const rot=(d,anim)=>{leaf.classList.toggle("anim",anim);leaf.style.transform=`rotateY(${d}deg)`};
  const sched=()=>{clearTimeout(t);if(play)t=setTimeout(next,D)};
