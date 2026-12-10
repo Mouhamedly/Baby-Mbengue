@@ -119,6 +119,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .film{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
 .film h2{font-size:clamp(36px,5vw,52px);margin-bottom:14px}.film p{color:var(--mute);max-width:42ch}
+.fwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.fbtn{justify-content:center;width:min(100%,380px)}
 .film video{width:min(100%,380px);aspect-ratio:9/16;border-radius:14px;background:#000;display:block;justify-self:center}
 .dl{margin-top:26px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .dl b{font-weight:500}.dl span{color:var(--mute);font-size:14px}
@@ -131,7 +133,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     <div class="dl"><div><b>Télécharger vos souvenirs</b><br><span id="dSize">Photos + film · lien valable jusqu'au 10 mars 2027</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn gold" id="zAll">⬇ Toutes les photos (.zip)</button><a class="btn" id="dLink" href="https://drive.google.com/" target="_blank" rel="noopener">Originaux HD</a></div></div>
     <div id="zMsg" style="font-size:14px;color:var(--mute);margin-top:10px;min-height:20px" aria-live="polite"></div>
   </div>
-  <video src="film.mp4" poster="img/7528.jpg" controls playsinline preload="metadata"></video>
+  <div class="fwrap"><video src="film.mp4" poster="img/7528.jpg" controls playsinline preload="metadata"></video><a class="btn gold fbtn" href="film-hd.mp4" download="Baby-Mbengue-film.mp4">⬇ Télécharger le film en HD</a></div>
 </div></section>
 
 <style>
@@ -252,7 +254,7 @@ const saveF=()=>{try{localStorage.setItem(KEY,JSON.stringify([...favs]))}catch(e
 
 $("hName").textContent=CONFIG.name;
 $("hType").textContent=CONFIG.type;$("hMono").textContent=CONFIG.name.split(" ").pop()[0];$("hDate").textContent=CONFIG.date;$("hPlace").textContent=CONFIG.place;
-$("hCount").textContent=`${photos.length} photos · 1 film`;$("dLink").href=CONFIG.download;
+$("hCount").textContent=`${photos.length} photos · 1 film`;$("dLink").href=CONFIG.download;document.querySelector(".fbtn").download=CONFIG.name.replace(/\s+/g,"-")+"-film.mp4";
 $("dSize").textContent=`Photos + film · lien valable jusqu'au ${CONFIG.expiry}`;
 const num="+"+CONFIG.whatsapp.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/,"$1 $2 $3 $4 $5");
 $("fWa").href=$("wTel").href="https://wa.me/"+CONFIG.whatsapp;$("wTel").textContent=num;$("fWa").textContent="WhatsApp · "+num;
